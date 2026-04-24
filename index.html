@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aruuke Tazabekova — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #11111a;
+    --surface: #16161f;
+    --accent: #e8b86d;
+    --accent2: #c97b4b;
+    --text: #f0ede8;
+    --muted: #8a8794;
+    --border: rgba(232,184,109,0.15);
+    --glow: rgba(232,184,109,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 70% 40%, rgba(232,184,109,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 20% 80%, rgba(201,123,75,0.05) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(232,184,109,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(232,184,109,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-content { max-width: 1200px; width: 100%; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .badge {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.78rem;
+    padding: 0.4rem 1rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0f;
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.85rem 2rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; right: 3rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 2rem;
+    animation: fadeLeft 0.8s 0.5s ease both;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+  .section-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, var(--accent) 0%, transparent 60%);
+    margin-bottom: 4rem;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--text); }
+  .skills-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+  .skill-group h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--bg2); max-width: 100%; }
+  #achievements > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+  .achievements-wrap { max-width: 1200px; margin: 0 auto; padding: 0 3rem; }
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .ach-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .ach-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .ach-year {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .ach-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.5rem; line-height: 1.35; }
+  .ach-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+  .ach-icon {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 1.3rem; opacity: 0.4;
+  }
+
+  /* ── TOEFL ── */
+  .toefl-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .toefl-total { text-align: center; }
+  .toefl-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .toefl-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .toefl-scores { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .toefl-item { text-align: center; }
+  .toefl-item .val { font-size: 1.5rem; color: var(--text); font-weight: 500; }
+  .toefl-item .cat { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── BOOKS ── */
+  .books-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .book-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .book-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .book-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .book-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--glow);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+    color: rgba(232,184,109,0.07);
+    font-size: 6rem;
+  }
+  .book-date { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+  .book-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 1rem; line-height: 1.3; }
+  .book-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
+  .book-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .book-tag { background: rgba(232,184,109,0.08); border: 1px solid rgba(232,184,109,0.2); color: var(--accent); font-size: 0.72rem; padding: 0.25rem 0.6rem; }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    transition: transform 0.3s, border-color 0.3s;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; }
+  .project-icon { font-size: 1.5rem; }
+  .project-link {
+    color: var(--muted); text-decoration: none; font-size: 0.8rem;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; }
+  .project-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.65; flex: 1; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .stack-tag { background: var(--bg); border: 1px solid var(--border); color: var(--muted); font-size: 0.72rem; padding: 0.2rem 0.55rem; }
+
+  /* ── EXPERIENCE ── */
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+  .exp-year-group { position: relative; }
+  .exp-year-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    opacity: 0.3;
+    margin-bottom: 1rem;
+  }
+  .exp-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; padding-left: 2rem; border-left: 1px solid var(--border); }
+  .exp-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .exp-item:hover { border-color: var(--accent); }
+  .exp-item::before {
+    content: '';
+    position: absolute; left: -2.55rem; top: 1.5rem;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .exp-role { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .exp-org { color: var(--accent); font-size: 0.85rem; }
+
+  /* ── EDUCATION ── */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .edu-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .edu-period { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .edu-school { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.4rem; line-height: 1.3; }
+  .edu-degree { color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+  .edu-flag { font-size: 1.2rem; margin-bottom: 0.75rem; }
+
+  /* ── SOCIAL ── */
+  #social { text-align: center; }
+  .social-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .social-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    padding: 1rem 1.75rem;
+    font-size: 0.9rem;
+    transition: border-color 0.3s, color 0.3s, transform 0.3s;
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
+  .social-link svg { width: 18px; height: 18px; fill: currentColor; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translate(24px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .hero-stats { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .books-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: clamp(2.5rem, 10vw, 5rem); }
+  }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--text); transition: 0.3s; }
+  @media (max-width: 900px) { .hamburger { display: flex; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Aruuke T.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#social">Contact</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Frontend Developer · Mathematician · Author</div>
+    <h1 class="hero-name">Aruuke<br><span>Tazabekova</span></h1>
+    <p class="hero-subtitle">Presidential Scholar · MSc Computer Science at Politecnico di Milano · Author of 2 books · Full-Stack Educator from Kyrgyzstan</p>
+    <div class="hero-badges">
+      <span class="badge">🏆 Best Student of CIS 2021</span>
+      <span class="badge">🎓 Presidential Scholarship 2021</span>
+      <span class="badge">📚 2 Published Books</span>
+      <span class="badge">🌍 TOEFL 98/120</span>
+      <span class="badge">🇮🇹 Politecnico di Milano</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#social" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Years Teaching</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Books Written</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Olympiad Awards</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">98</span>
+      <span class="stat-label">TOEFL Score</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">Mathematician.<br>Developer. Author.</h2>
+  <div class="section-divider"></div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Born on <strong>November 6, 2001</strong> in Kyrgyz-Ata village, Nookat District, Osh Region, Kyrgyzstan. From an early age I pursued excellence in mathematics, literature, and technology — winning regional and national Olympiads while writing poetry published in regional newspapers.</p>
+      <p>I graduated from KSTU named after I. Razzakov with a <strong>Bachelor's in Applied Mathematics & Informatics</strong>. Currently pursuing a <strong>Master's in Computer Science</strong> at Politecnico di Milano — ranked #1 in Italy and #33 in the world for CS.</p>
+      <p>I have taught mathematics, frontend development, speed reading, and English across 10+ educational institutions. I've authored two books, mentored hundreds of students, and built real-world web projects.</p>
+      <p>Hobbies: <strong>Judo, chess, volleyball, piano, komuz, poetry writing, solving Olympiad problems, learning languages.</strong></p>
+
+      <div class="toefl-box" style="margin-top:2rem;">
+        <div class="toefl-total">
+          <div class="toefl-num">98</div>
+          <div class="toefl-label">TOEFL iBT / 120</div>
+          <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;">April 2024</div>
+        </div>
+        <div class="toefl-scores">
+          <div class="toefl-item"><div class="val">28</div><div class="cat">Reading</div></div>
+          <div class="toefl-item"><div class="val">28</div><div class="cat">Listening</div></div>
+          <div class="toefl-item"><div class="val">16</div><div class="cat">Speaking</div></div>
+          <div class="toefl-item"><div class="val">26</div><div class="cat">Writing</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Frontend Development</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML</span><span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">React.js</span>
+          <span class="skill-tag">Redux</span><span class="skill-tag">REST API</span>
+          <span class="skill-tag">Axios</span><span class="skill-tag">Webpack</span>
+          <span class="skill-tag">Vite</span><span class="skill-tag">BEM</span>
+          <span class="skill-tag">Bootstrap</span><span class="skill-tag">Material UI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Programming</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span><span class="skill-tag">C#</span>
+          <span class="skill-tag">OOP</span><span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Design Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Figma</span><span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">CorelDRAW</span><span class="skill-tag">Canva</span>
+          <span class="skill-tag">InDesign</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Kyrgyz — Native</span>
+          <span class="skill-tag">Russian — A2</span>
+          <span class="skill-tag">English — B2+ (TOEFL 98)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Office & Tools</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Word</span><span class="skill-tag">Excel</span>
+          <span class="skill-tag">PowerPoint</span><span class="skill-tag">Access</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<div id="achievements" style="background:var(--bg2);padding:6rem 0;">
+  <div class="achievements-wrap">
+    <div class="section-label">Recognition</div>
+    <h2 class="section-title">Awards &<br>Achievements</h2>
+    <div class="section-divider"></div>
+    <div class="ach-grid">
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🏅</div>
+        <div class="ach-year">2021</div>
+        <h3>Presidential Scholarship of the Kyrgyz Republic</h3>
+        <p>Awarded by President Sadyr Japarov for outstanding academic, creative and public activities. December 2021.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🥇</div>
+        <div class="ach-year">2021</div>
+        <h3>Best Student of Kyrgyzstan — 2021</h3>
+        <p>Recognized as the top student in Kyrgyzstan for contributions to academics, science, sports and culture.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🌍</div>
+        <div class="ach-year">2021</div>
+        <h3>Best Student of the CIS — 2021</h3>
+        <p>Awarded 2nd degree diploma and CIS Best Student medal for excellence across the Commonwealth of Independent States.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🧮</div>
+        <div class="ach-year">2021</div>
+        <h3>All-Russian Mathematics Olympiad — 2nd Place</h3>
+        <p>International Mathematical Olympiad "Mathematical Olympus" (Russia) — awarded 2nd degree diploma.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🏆</div>
+        <div class="ach-year">2021</div>
+        <h3>Osh City Student Math Olympiad — 1st Place</h3>
+        <p>Awarded 1st degree diploma and cash prize by the Rector of OshSU.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🎓</div>
+        <div class="ach-year">2021</div>
+        <h3>Musa Ryskulbekov Olympiad — 1st Place</h3>
+        <p>Republican Interuniversity Olympiad in Mathematics dedicated to Professor Musa Ryskulbekov's 110th anniversary.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🥇</div>
+        <div class="ach-year">2022</div>
+        <h3>Kyrgyz Republican Math Olympiad — Winner</h3>
+        <p>Won the republican mathematics olympiad among university students in 2022.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🧮</div>
+        <div class="ach-year">2022</div>
+        <h3>Interuniversity Math Olympiad — 1st Place (Osh)</h3>
+        <p>First place at the Osh City Student Mathematics Olympiad among higher educational institutions — 2022.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🏅</div>
+        <div class="ach-year">2018</div>
+        <h3>Osh Regional Math Olympiad — 1st Place</h3>
+        <p>First place at the Osh Oblast Mathematics Olympiad (2017–2018 academic year); 4th place at the Republican Olympiad.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🏐</div>
+        <div class="ach-year">2017</div>
+        <h3>Volleyball — Best Player Award</h3>
+        <p>Won 1st place at the Osh City volleyball competition and was awarded the title "Best Player" (Мыкты оюнчу).</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">🎤</div>
+        <div class="ach-year">2021</div>
+        <h3>TED Talk — Best Speaker Diploma</h3>
+        <p>Received diploma for the most outstanding, informative and inspiring presentation at TED Talks.</p>
+      </div>
+
+      <div class="ach-card reveal">
+        <div class="ach-icon">📖</div>
+        <div class="ach-year">2023</div>
+        <h3>Interuniversity Math Olympiad — Winner</h3>
+        <p>Won the Interuniversity Mathematics Olympiad among students of the Kyrgyz Republic — 2023.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- BOOKS -->
+<section id="books">
+  <div class="section-label">Publications</div>
+  <h2 class="section-title">My Books</h2>
+  <div class="section-divider"></div>
+  <div class="books-grid">
+
+    <div class="book-card reveal">
+      <div class="book-num">01</div>
+      <div class="book-date">Published: November 1, 2021</div>
+      <h3 class="book-title">"Mathematics from Scratch and Preparation for the USE Exam"</h3>
+      <p class="book-desc">A comprehensive guide covering school mathematics from 4th to 11th grade. Contains 1000+ tests combining theory and practice. Topics include chessboard logic, Roman numerals, clock problems, working with diagrams, and Olympiad-level problems. Includes exam preparation strategies for USE, ORT and competitions, plus motivational quotes and educational games on every page.</p>
+      <div class="book-tags">
+        <span class="book-tag">Mathematics</span>
+        <span class="book-tag">1000+ Tests</span>
+        <span class="book-tag">Grades 4–11</span>
+        <span class="book-tag">Olympiad Prep</span>
+        <span class="book-tag">USE / ORT</span>
+      </div>
+    </div>
+
+    <div class="book-card reveal">
+      <div class="book-num">02</div>
+      <div class="book-date">Published: September 5, 2024</div>
+      <h3 class="book-title">"From Pawn to King!"</h3>
+      <p class="book-desc">A student guide on education, motivation, self-development, IT, planning, and TOEFL preparation. Covers foundations of education and career choices, Golden Certificate tips, 10 math topics with 300 tests, English learning from beginner to TOEFL, IT career paths and universities, productivity tools (Ikigai, Kanban, Pomodoro), and the YouCan Telegram bot with 5000+ practice tests.</p>
+      <div class="book-tags">
+        <span class="book-tag">Self-Development</span>
+        <span class="book-tag">TOEFL</span>
+        <span class="book-tag">IT Careers</span>
+        <span class="book-tag">300 Tests</span>
+        <span class="book-tag">Productivity</span>
+        <span class="book-tag">Motivation</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--bg2);max-width:100%;padding:6rem 3rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="section-divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🚀</div>
+        <a href="https://orion-hackaton.vercel.app/" target="_blank" class="project-link">Live ↗</a>
+      </div>
+      <h3 class="project-title">Orion Hackathon</h3>
+      <p class="project-desc">A hackathon project showcasing problem-solving under pressure. Built with modern web technologies featuring clean UI and dynamic functionality.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">JavaScript</span><span class="stack-tag">CSS</span><span class="stack-tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">⚡</div>
+        <a href="https://pulsar-pro-plus.vercel.app/" target="_blank" class="project-link">Live ↗</a>
+      </div>
+      <h3 class="project-title">Pulsar Pro Plus</h3>
+      <p class="project-desc">A professional web application with polished UI design and seamless user experience. Demonstrates advanced frontend architecture and component design.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">Redux</span><span class="stack-tag">REST API</span><span class="stack-tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🛒</div>
+        <a href="https://3-d-market-black.vercel.app/" target="_blank" class="project-link">Live ↗</a>
+      </div>
+      <h3 class="project-title">3D Market</h3>
+      <p class="project-desc">An e-commerce marketplace platform with a sleek black theme and modern 3D aesthetic. Features product listings, browsing experience and responsive layout.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">JavaScript</span><span class="stack-tag">CSS3</span><span class="stack-tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">💎</div>
+        <a href="https://cristall-phi.vercel.app/" target="_blank" class="project-link">Live ↗</a>
+      </div>
+      <h3 class="project-title">Cristall</h3>
+      <p class="project-desc">A beautifully designed web project with crystal-clear aesthetics and elegant UI components. Demonstrates strong attention to visual design and detail.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">JavaScript</span><span class="stack-tag">Figma</span><span class="stack-tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-icon">🐾</div>
+        <a href="https://animall-pedia-ympb.vercel.app/" target="_blank" class="project-link">Live ↗</a>
+      </div>
+      <h3 class="project-title">AnimalPedia</h3>
+      <p class="project-desc">An animal encyclopedia web application with rich content, search functionality, and engaging visual design. A full CRUD project demonstrating API integration.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span><span class="stack-tag">API</span><span class="stack-tag">CRUD</span><span class="stack-tag">Vercel</span>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="section-divider"></div>
+  <div class="exp-timeline">
+
+    <div class="exp-year-group reveal">
+      <div class="exp-year-label">2024–2025</div>
+      <div class="exp-items">
+        <div class="exp-item">
+          <div class="exp-role">Computer Programming Instructor</div>
+          <div class="exp-org">American European School, Bishkek</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Frontend Development Instructor & Deputy Head / Academic Coordinator</div>
+          <div class="exp-org">OKURMEN IT Academy, Bishkek</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-year-group reveal">
+      <div class="exp-year-label">2022–2023</div>
+      <div class="exp-items">
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher (11th grade ОРТ prep)</div>
+          <div class="exp-org">SECOM Educational Center, Bishkek</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher (11th grade ОРТ prep)</div>
+          <div class="exp-org">NOVA Educational Center, Bishkek</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher</div>
+          <div class="exp-org">Askar Salymbekov University, Bishkek</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Frontend Development Mentor</div>
+          <div class="exp-org">IT Academy "ITC Bootcamp", Osh</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher (LevelGo)</div>
+          <div class="exp-org">LEVELGO Educational Center, Bishkek</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-year-group reveal">
+      <div class="exp-year-label">2020–2021</div>
+      <div class="exp-items">
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher (11th grade prep)</div>
+          <div class="exp-org">AOC Record Osh Analytical Educational Center</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher</div>
+          <div class="exp-org">LEADER ASIA Training Center</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Speed Reading Trainer</div>
+          <div class="exp-org">LEADER ASIA Training Center</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">SMM Specialist</div>
+          <div class="exp-org">LEADER ASIA Training Center</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">English Teacher for Children</div>
+          <div class="exp-org">LEADER ASIA Training Center</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-year-group reveal">
+      <div class="exp-year-label">2019–2020</div>
+      <div class="exp-items">
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Tutor (11th grade ОРТ prep)</div>
+          <div class="exp-org">SECOM Educational Center, Bishkek</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Mathematics Teacher</div>
+          <div class="exp-org">Altyn-Nur Private School</div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-role">Coordinator (Osh Branch)</div>
+          <div class="exp-org">SECOM Educational Organization (based in Bishkek)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="background:var(--bg2);max-width:100%;padding:6rem 3rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+  <div class="section-label">Academia</div>
+  <h2 class="section-title">Education</h2>
+  <div class="section-divider"></div>
+  <div class="edu-grid">
+
+    <div class="edu-card reveal">
+      <div class="edu-flag">🇮🇹</div>
+      <div class="edu-period">2024 – 2026</div>
+      <div class="edu-school">Politecnico di Milano</div>
+      <div class="edu-degree">Master's Degree in Computer Science<br><br>
+        <span style="color:var(--accent);font-size:0.8rem;">#1 in Italy · #1 Southern Europe · #33 World (CS)</span>
+      </div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-flag">🇷🇺</div>
+      <div class="edu-period">2022 – 2023</div>
+      <div class="edu-school">Bauman Moscow State Technical University</div>
+      <div class="edu-degree">Moscow Diploma — Advanced Training & Professional Retraining in a Specialized Field (Specialist Center)</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-flag">🇰🇬</div>
+      <div class="edu-period">2021 (Dec – Feb)</div>
+      <div class="edu-school">IT Academy "ITC Bootcamp", Bishkek</div>
+      <div class="edu-degree">Frontend Development Course<br>Certificate of Completion</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-flag">🇰🇬</div>
+      <div class="edu-period">2019 – 2023</div>
+      <div class="edu-school">KSTU named after I. Razzakov</div>
+      <div class="edu-degree">Bachelor's Degree in Applied Mathematics and Informatics<br>Faculty of New Information Technologies</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-flag">🏫</div>
+      <div class="edu-period">2015 – 2019</div>
+      <div class="edu-school">Lyceum-Boarding School №28 (Urkuya Salieva), Osh</div>
+      <div class="edu-degree">Specialized in Mathematics & Informatics<br>Graduated with Honours Diploma</div>
+    </div>
+
+    <div class="edu-card reveal">
+      <div class="edu-flag">🏡</div>
+      <div class="edu-period">2008 – 2015</div>
+      <div class="edu-school">Kashkaldak High School, Nookat District</div>
+      <div class="edu-degree">Primary & Middle School Education<br>Osh Region, Kyrgyz Republic</div>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="section-label">Connect</div>
+  <h2 class="section-title">Find Me Online</h2>
+  <div class="section-divider"></div>
+  <div class="social-links reveal">
+
+    <a href="https://www.instagram.com/arunastudy/" target="_blank" class="social-link">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      @arunastudy
+    </a>
+
+    <a href="https://github.com/arunastudy" target="_blank" class="social-link">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      arunastudy
+    </a>
+
+    <a href="mailto:arunatazabekova01@gmail.com" class="social-link">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      arunatazabekova01@gmail.com
+    </a>
+
+    <a href="tel:+996507343454" class="social-link">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      +996 507 343 454
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aruuke Tazabekova · Bishkek, Kyrgyzstan → Milan, Italy</p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.5">Mathematician · Developer · Author · Presidential Scholar</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '100%';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--bg)';
+    links.style.padding = '1rem 2rem';
+    links.style.borderBottom = '1px solid var(--border)';
+  }
+</script>
+</body>
+</html>
